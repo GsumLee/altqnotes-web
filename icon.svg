@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><path fill="#F6CF54" d="M0,0H108V108H0Z"/><path fill="#FFF2B3" stroke="#332A15" stroke-width="4" stroke-linejoin="round" d="M32,28H76Q80,28 80,32V60L60,80H32Q28,80 28,76V32Q28,28 32,28Z"/><path fill="#F6CF54" stroke="#332A15" stroke-width="4" stroke-linejoin="round" d="M60,80V65Q60,60 65,60H80Z"/><path fill="none" stroke="#332A15" stroke-linecap="round" stroke-width="4" d="M40,44H68M40,55H52"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Alt+Q Notes</title>
+  <rect width="256" height="256" fill="#F5E6C4"/>
+  <g id="chair" fill="#211D18" transform="translate(34.25 23) scale(.75)">
+    <path d="M48 53C46 32 60 19 86 15C126 9 153 15 166 35C172 46 174 58 171 68C167 81 151 89 124 92V109C161 109 187 114 198 125C206 133 204 143 193 148C167 159 87 159 58 149C47 145 43 139 44 132C46 122 65 112 105 109V93C81 95 63 91 55 82C50 76 48 64 48 53Z"/>
+    <path d="M59 153L78 158L57.4 235C55.8 241 50 245 44 243C38.1 241 37 235 38.64 229Z M117 161H136V198C136 203 132 207 127 207C121 207 117 203 117 198Z M175 158L194 153L214.36 229C216 235 214.9 241 209 243C203 245 197.2 241 195.6 235Z"/>
+  </g>
+</svg>

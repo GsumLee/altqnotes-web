@@ -8,10 +8,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-DyHe9-4L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-UTVh4ew_.css">
+  <script type="module" crossorigin src="./assets/index-BtZkP7J-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DbBbRUik.css">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="altq-build" content="web-048-530765f"></head>
+<meta name="altq-build" content="web-049-6fc4ffc"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
@@ -38,8 +38,8 @@
       <header class="bar">
         <h1 id="board-heading" class="brand" tabindex="-1"><svg><use href="#note-icon"/></svg>Alt+Q Notes</h1>
         <div class="toolbar-actions">
-          <button id="sync-button" class="icon-button" type="button" aria-label="PC 동기화" title="PC 동기화" aria-haspopup="dialog" data-mode="local">
-            <svg class="sync-local-icon"><use href="#local-icon"/></svg><svg class="sync-drive-icon"><use href="#drive-icon"/></svg><span class="sync-indicator" aria-hidden="true"></span>
+          <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="PC 동기화" title="PC 동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
+            <svg class="sync-local-icon" aria-hidden="true"><use href="#local-icon"/></svg><svg class="sync-drive-icon" aria-hidden="true"><use href="#drive-icon"/></svg><span class="sync-indicator-mark" aria-hidden="true"></span>
           </button>
           <button id="search-toggle" class="icon-button" type="button" aria-label="메모 검색 열기" aria-expanded="false" aria-controls="search-section"><svg><use href="#search-icon"/></svg></button>
           <button id="open-calendar" class="icon-button" type="button" aria-label="캘린더"><svg><use href="#calendar-icon"/></svg></button>
@@ -114,8 +114,7 @@
     <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg>맨 위에 적기</button>
     <button id="open-note-palette" class="option" type="button">메모 색상</button>
     <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
-    <button id="open-conflicts" class="option" type="button" hidden>충돌 메모</button>
-  <p class="dialog-hint">웹 버전 0.4.8</p></dialog>
+  <p class="dialog-hint">웹 버전 web-049-6fc4ffc</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
     <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
     <div id="note-palette-fields"></div>
@@ -127,6 +126,7 @@
     <button id="sync-confirm" class="option" type="button" hidden>이 계정과 양방향 동기화 켜기</button>
     <button id="sync-now" class="option" type="button" hidden>지금 동기화</button>
     <button id="sync-pause" class="option" type="button" hidden>동기화 일시중지</button>
+    <button id="open-conflicts" class="option" type="button" hidden>충돌 메모</button>
     <button id="sync-disconnect" class="option" type="button" hidden>이 기기의 Google 연결 해제</button>
     <details id="sync-diagnostics" class="dialog-hint" hidden>
       <summary>최근 동기화 오류</summary>
@@ -172,6 +172,6 @@
     <button id="share-new" class="option" type="button">새 메모로 저장</button>
     <button id="share-main" class="option" type="button">메인 메모에 추가</button>
     <button id="discard-share" class="option" type="button">가져오지 않기</button>
-  </dialog>
+  </dialog>
 </body>
 </html>
