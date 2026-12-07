@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e7dfc8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#211e14" media="(prefers-color-scheme: dark)">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-CckMAbZO.js"></script>
+  <script type="module" crossorigin src="./assets/index-DN_toYIv.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BtnVSTC4.css">
   <link rel="manifest" href="./manifest.webmanifest">
-</head>
+<meta name="altq-build" content="web-auth-697cfe9"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
@@ -115,7 +115,7 @@
     <button id="open-note-palette" class="option" type="button">메모 색상</button>
     <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
     <button id="open-conflicts" class="option" type="button" hidden>충돌 메모</button>
-  </dialog>
+  <p class="dialog-hint">웹 테스트 빌드 web-auth-697cfe9</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
     <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
     <div id="note-palette-fields"></div>
@@ -127,6 +127,7 @@
     <button id="sync-confirm" class="option" type="button" hidden>이 계정과 양방향 동기화 켜기</button>
     <button id="sync-now" class="option" type="button" hidden>지금 동기화</button>
     <button id="sync-pause" class="option" type="button" hidden>동기화 일시중지</button>
+    <button id="sync-disconnect" class="option" type="button" hidden>이 기기의 Google 연결 해제</button>
     <details id="sync-diagnostics" class="dialog-hint" hidden>
       <summary>최근 동기화 오류</summary>
       <ol id="sync-failures"></ol>
