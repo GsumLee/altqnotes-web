@@ -1,4 +1,4 @@
-const pwaBuild = {"version":"2f0b3dd0cdca8e9f","files":["assets/index-BtnVSTC4.css","assets/index-DN_toYIv.js","icon.svg","index.html","manifest.webmanifest"]};
+const pwaBuild = {"version":"bae1192c6f4fa397","files":["assets/index-DyHe9-4L.js","assets/index-UTVh4ew_.css","icon.svg","index.html","manifest.webmanifest"]};
 /* global pwaBuild */
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'altq-mobile:' + scope.pathname + ':';
