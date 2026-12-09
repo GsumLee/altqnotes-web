@@ -8,10 +8,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-BtZkP7J-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DbBbRUik.css">
+  <script type="module" crossorigin src="./assets/index-B3veztQK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DN2QOSig.css">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="altq-build" content="web-049-6fc4ffc"></head>
+<meta name="altq-build" content="web-main-dba8904"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
@@ -24,11 +24,10 @@
     <symbol id="plus-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="pen-icon" viewBox="0 0 24 24"><path d="m15 6 3 3M5 19l1-5L17 3l4 4-11 11z"/></symbol>
     <symbol id="back-icon" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h14"/></symbol>
-    <symbol id="pin-icon" viewBox="0 0 24 24"><path d="M15 3l6 6-3 1-3 3v3l-3 1-5-5 1-3h3l3-3zM9 15l-6 6"/></symbol>
+    <symbol id="pin-icon" viewBox="0 0 24 24"><path class="note-pin-head" d="M10 3h4v7l3 4H7l3-4Z"/><path d="M9 3h6m-3 11v7"/></symbol>
     <symbol id="trash-icon" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4h4v3m4 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
     <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
     <symbol id="local-icon" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M11 18h2"/></symbol>
-    <symbol id="drive-icon" viewBox="0 0 24 24"><path d="M7 18H6a4 4 0 0 1-.5-8 6 6 0 0 1 11.6-1.6A4.9 4.9 0 0 1 18 18h-1m-7 1v-7m-2 2 2-2 2 2m2 0v7m-2-2 2 2 2-2"/></symbol>
     <symbol id="palette-icon" viewBox="0 0 24 24"><circle cx="7.5" cy="14.5" r="4"/><circle cx="16.5" cy="14.5" r="4"/><path d="M9 8.3a4 4 0 0 1 6 0"/></symbol>
     <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
     <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
@@ -39,7 +38,7 @@
         <h1 id="board-heading" class="brand" tabindex="-1"><svg><use href="#note-icon"/></svg>Alt+Q Notes</h1>
         <div class="toolbar-actions">
           <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="PC 동기화" title="PC 동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
-            <svg class="sync-local-icon" aria-hidden="true"><use href="#local-icon"/></svg><svg class="sync-drive-icon" aria-hidden="true"><use href="#drive-icon"/></svg><span class="sync-indicator-mark" aria-hidden="true"></span>
+            <svg class="sync-local-icon" aria-hidden="true"><use href="#local-icon"/></svg><span class="sync-indicator-mark" aria-hidden="true"></span>
           </button>
           <button id="search-toggle" class="icon-button" type="button" aria-label="메모 검색 열기" aria-expanded="false" aria-controls="search-section"><svg><use href="#search-icon"/></svg></button>
           <button id="open-calendar" class="icon-button" type="button" aria-label="캘린더"><svg><use href="#calendar-icon"/></svg></button>
@@ -67,31 +66,35 @@
       <footer class="board-footer"><button id="new-note" class="primary" type="button"><svg><use href="#plus-icon"/></svg>새 메모</button></footer>
     </section>
     <section id="editor" hidden aria-label="메모 편집">
-      <header class="bar">
-        <span id="save-state" class="save-state" role="status"></span>
-        <div class="toolbar-actions">
-          <button class="icon-button menu-trigger" id="editor-menu" type="button" aria-label="이 메모의 옵션"><svg><use href="#menu-icon"/></svg></button>
-          <button class="icon-button" id="close-editor" type="button" aria-label="메모 목록" title="메모 닫기"><svg><use href="#close-icon"/></svg></button>
+      <div class="editor-surface" id="editor-surface">
+        <header class="bar">
+          <span id="save-state" class="save-state" role="status"></span>
+          <div class="toolbar-actions">
+            <button class="icon-button menu-trigger" id="editor-menu" type="button" aria-label="이 메모의 옵션"><svg><use href="#menu-icon"/></svg></button>
+            <button class="icon-button" id="close-editor" type="button" aria-label="메모 목록" title="메모 닫기"><svg><use href="#close-icon"/></svg></button>
+          </div>
+        </header>
+        <div class="editor-paper" id="editor-paper">
+          <p class="empty" id="save-error" hidden><button id="save-copy" class="plain" type="button">복사본으로 저장</button></p>
+          <div id="body"></div>
+          <div class="edit-toolbar" id="toolbar" role="group" aria-label="본문 서식">
+            <button type="button" data-format="bold" aria-label="굵게">B</button>
+            <button type="button" data-format="italic" aria-label="기울임">I</button>
+            <button type="button" data-format="underline" aria-label="밑줄">U</button>
+            <button type="button" data-format="strike" aria-label="취소선">ab</button>
+            <button type="button" data-format="bulletList" aria-label="글머리 기호"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
+            <button type="button" data-format="orderedList" aria-label="번호 목록">1.</button>
+            <button type="button" data-format="taskList" aria-label="체크리스트"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 13l2 2 3-4m3 2h10m-10 7h10M4 20h2"/></svg></button>
+          </div>
+          <footer id="attachment-tools" class="attachment-tools">
+            <button id="pick-images" class="icon-button" aria-label="사진 첨부" type="button"><svg><use href="#photo-icon"/></svg><span>사진</span></button>
+            <input id="image-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <button id="open-link" class="icon-button" aria-label="링크 첨부" type="button"><svg><use href="#link-icon"/></svg><span>링크</span></button>
+          </footer>
+          <div id="attachments" class="attachments" hidden></div>
+          <p id="attachment-state" role="status" hidden></p>
         </div>
-      </header>
-      <div class="editor-paper" id="editor-paper">
-        <p class="empty" id="save-error" hidden><button id="save-copy" class="plain" type="button">복사본으로 저장</button></p>
-        <div id="body"></div>
-        <div class="edit-toolbar" id="toolbar" role="group" aria-label="본문 서식">
-          <button type="button" data-format="bold" aria-label="굵게">B</button>
-          <button type="button" data-format="italic" aria-label="기울임">I</button>
-          <button type="button" data-format="underline" aria-label="밑줄">U</button>
-          <button type="button" data-format="strike" aria-label="취소선">S</button>
-          <button type="button" data-format="bulletList" aria-label="글머리 기호"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
-          <button type="button" data-format="taskList" aria-label="체크리스트"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 13l2 2 3-4m3 2h10m-10 7h10M4 20h2"/></svg></button>
-        </div>
-        <footer id="attachment-tools" class="attachment-tools">
-          <button id="pick-images" class="icon-button" aria-label="사진 첨부" type="button"><svg><use href="#photo-icon"/></svg></button>
-          <input id="image-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
-          <button id="open-link" class="icon-button" aria-label="링크 첨부" type="button"><svg><use href="#link-icon"/></svg></button>
-        </footer>
-        <div id="attachments" class="attachments" hidden></div>
-        <p id="attachment-state" role="status" hidden></p>
+        <div id="web-editor-dock" class="web-editor-dock" hidden></div>
       </div>
     </section>
     <section id="calendar" hidden aria-label="메모 캘린더">
@@ -113,8 +116,14 @@
     <button id="open-main" class="option" type="button"><svg><use href="#pin-icon"/></svg>메인 메모</button>
     <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg>맨 위에 적기</button>
     <button id="open-note-palette" class="option" type="button">메모 색상</button>
+    <label class="note-text-size-setting" for="note-text-size">메모 글자 크기
+      <select id="note-text-size">
+        <option value="85">85%</option><option value="100" selected>100%</option><option value="115">115%</option>
+        <option value="130">130%</option><option value="150">150%</option>
+      </select>
+    </label>
     <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
-  <p class="dialog-hint">웹 버전 web-049-6fc4ffc</p></dialog>
+  <p class="dialog-hint">웹 버전 web-main-dba8904</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
     <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
     <div id="note-palette-fields"></div>
@@ -172,6 +181,6 @@
     <button id="share-new" class="option" type="button">새 메모로 저장</button>
     <button id="share-main" class="option" type="button">메인 메모에 추가</button>
     <button id="discard-share" class="option" type="button">가져오지 않기</button>
-  </dialog>
+  </dialog>
 </body>
 </html>
