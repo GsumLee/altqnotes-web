@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e7dfc8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#211e14" media="(prefers-color-scheme: dark)">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app https://sync.altqnotes.app wss://sync.altqnotes.app; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-B3veztQK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DN2QOSig.css">
+  <script type="module" crossorigin src="./assets/index-BgBgKIPr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C_ZDxcwp.css">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="altq-build" content="web-main-dba8904"></head>
+<meta name="altq-build" content="web-0.5.0-cfa9463"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
@@ -123,7 +123,7 @@
       </select>
     </label>
     <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
-  <p class="dialog-hint">웹 버전 web-main-dba8904</p></dialog>
+  <p class="dialog-hint">웹 버전 web-0.5.0-cfa9463</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
     <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
     <div id="note-palette-fields"></div>
