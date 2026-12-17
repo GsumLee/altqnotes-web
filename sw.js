@@ -1,4 +1,4 @@
-const pwaBuild = {"version":"fc2c4b03d792ab5f","files":["SYNCH-LICENSE.txt","assets/drive-badge-z4bDkuJV.png","assets/index-C9Iv9BKD.css","assets/index-DJpWUIja.js","assets/live-recovery-DhA-8IAB.js","assets/live-recovery-message-CtxwDOPk.js","icon.svg","index.html","live-recovery.html","manifest.webmanifest"]};
+const pwaBuild = {"version":"1fbb500cd2d67a3a","files":["SYNCH-LICENSE.txt","assets/index-Decp9Dmy.js","assets/index-DgyG0dqD.css","assets/live-recovery-D2ygjkNs.js","assets/live-recovery-message-CtxwDOPk.js","icon.svg","index.html","live-recovery.html","manifest.webmanifest"]};
 /* global pwaBuild */
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'altq-mobile:' + scope.pathname + ':';

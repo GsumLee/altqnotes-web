@@ -8,16 +8,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app https://sync.altqnotes.app wss://sync.altqnotes.app; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-DJpWUIja.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C9Iv9BKD.css">
+  <script type="module" crossorigin src="./assets/index-Decp9Dmy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DgyG0dqD.css">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="altq-build" content="web-main-6166a04"></head>
+<meta name="altq-build" content="web-0.5.2-7941cc6"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
     <symbol id="menu-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
     <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
-    <symbol id="calendar-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
     <symbol id="settings-icon" viewBox="0 0 24 24"><path d="m10 3-1 3-3 1-2-1-2 4 2 2v2l-2 2 2 4 3-1 2 1 1 3h4l1-3 2-1 3 1 2-4-2-2v-2l2-2-2-4-2 1-3-1-1-3z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="photo-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 17 4-4 3 2 4-4 6 6"/></symbol>
     <symbol id="link-icon" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 0 5 5l4-4a3.5 3.5 0 0 0 0-5m0-3 1-1a3.5 3.5 0 0 0-5-5L8 7a3.5 3.5 0 0 0 0 5"/></symbol>
@@ -37,12 +36,11 @@
       <header class="bar">
         <h1 id="board-heading" class="brand" tabindex="-1"><svg><use href="#note-icon"/></svg>Alt+Q Notes</h1>
         <div class="toolbar-actions">
-          <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="PC 동기화" title="PC 동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
+          <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="동기화" title="동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
             <svg class="sync-local-icon" aria-hidden="true"><use href="#local-icon"/></svg><span class="sync-indicator-mark" aria-hidden="true"></span>
           </button>
           <button id="search-toggle" class="icon-button" type="button" aria-label="메모 검색 열기" aria-expanded="false" aria-controls="search-section"><svg><use href="#search-icon"/></svg></button>
-          <button id="open-calendar" class="icon-button" type="button" aria-label="캘린더"><svg><use href="#calendar-icon"/></svg></button>
-          <button id="open-menu" class="icon-button" type="button" aria-label="메모 옵션" title="설정"><svg><use href="#settings-icon"/></svg></button>
+          <button id="open-menu" class="icon-button" type="button" aria-label="설정" title="설정"><svg><use href="#settings-icon"/></svg></button>
         </div>
       </header>
       <div class="board-content">
@@ -75,6 +73,8 @@
           </div>
         </header>
         <div class="editor-paper" id="editor-paper">
+          <button id="review-note-conflicts" class="plain" type="button" aria-haspopup="dialog" hidden></button>
+          <button id="restore-body" class="plain" type="button" hidden>저장된 본문 되돌리기</button>
           <p class="empty" id="save-error" hidden><button id="save-copy" class="plain" type="button">복사본으로 저장</button></p>
           <div id="body"></div>
           <div class="edit-toolbar" id="toolbar" role="group" aria-label="본문 서식">
@@ -84,7 +84,6 @@
             <button type="button" data-format="strike" aria-label="취소선">ab</button>
             <button type="button" data-format="bulletList" aria-label="글머리 기호"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
             <button type="button" data-format="orderedList" aria-label="번호 목록">1.</button>
-            <button type="button" data-format="taskList" aria-label="체크리스트"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-4M11 6h10M3 13l2 2 3-4m3 2h10m-10 7h10M4 20h2"/></svg></button>
           </div>
           <footer id="attachment-tools" class="attachment-tools">
             <button id="pick-images" class="icon-button" aria-label="사진 첨부" type="button"><svg><use href="#photo-icon"/></svg><span>사진</span></button>
@@ -96,10 +95,6 @@
         </div>
         <div id="web-editor-dock" class="web-editor-dock" hidden></div>
       </div>
-    </section>
-    <section id="calendar" hidden aria-label="메모 캘린더">
-      <header class="bar"><button class="icon-button" id="close-calendar" type="button" aria-label="메모 목록"><svg><use href="#back-icon"/></svg></button></header>
-      <div class="board-content" id="calendar-content"></div>
     </section>
     <section id="trash" hidden aria-labelledby="trash-heading">
       <header class="bar"><button class="icon-button" id="close-trash" type="button" aria-label="메모 목록"><svg><use href="#back-icon"/></svg></button></header>
@@ -113,44 +108,50 @@
   </main>
   <dialog id="board-options" aria-labelledby="board-options-title">
     <form method="dialog" class="dialog-head"><h2 id="board-options-title">설정</h2><button class="plain">닫기</button></form>
-    <button id="open-main" class="option" type="button"><svg><use href="#pin-icon"/></svg>메인 메모</button>
-    <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg>맨 위에 적기</button>
-    <button id="open-note-palette" class="option" type="button">메모 색상</button>
     <label class="note-text-size-setting" for="note-text-size">메모 글자 크기
       <select id="note-text-size">
         <option value="85">85%</option><option value="100" selected>100%</option><option value="115">115%</option>
         <option value="130">130%</option><option value="150">150%</option>
       </select>
     </label>
+    <button id="open-note-palette" class="option" type="button">메모 색상</button>
     <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
-  <p class="dialog-hint">웹 버전 web-main-6166a04</p></dialog>
+  <p class="dialog-hint">웹 버전 web-0.5.2-7941cc6</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
     <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
     <div id="note-palette-fields"></div>
   </dialog>
   <dialog id="sync-options" aria-labelledby="sync-title">
-    <form method="dialog" class="dialog-head"><h2 id="sync-title">PC 동기화</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="sync-title">동기화</h2><button class="plain">닫기</button></form>
     <p class="dialog-hint" id="sync-state" role="status"></p>
     <button id="sync-connect" class="option" type="button">Google 계정 확인</button>
     <button id="sync-confirm" class="option" type="button" hidden>이 계정과 양방향 동기화 켜기</button>
-    <button id="sync-now" class="option" type="button" hidden>지금 동기화</button>
     <button id="sync-pause" class="option" type="button" hidden>동기화 일시중지</button>
-    <button id="open-conflicts" class="option" type="button" hidden>충돌 메모</button>
-    <button id="sync-disconnect" class="option" type="button" hidden>이 기기의 Google 연결 해제</button>
+    <button id="open-conflicts" class="option" type="button" hidden>변경 내역</button>
+    <details id="sync-manual" hidden>
+      <summary>고급 설정</summary>
+      <div class="sync-actions">
+        <button id="sync-now" class="option" type="button" hidden>지금 동기화</button>
+        <button id="sync-disconnect" class="option" type="button" hidden>이 기기의 Google 연결 해제</button>
+      </div>
+    </details>
     <details id="sync-diagnostics" class="dialog-hint" hidden>
-      <summary>최근 동기화 오류</summary>
+      <summary id="sync-log-title">최근 동기화 오류</summary>
       <ol id="sync-failures"></ol>
     </details>
   </dialog>
   <dialog id="conflict-options" aria-labelledby="conflict-title">
-    <form method="dialog" class="dialog-head"><h2 id="conflict-title">충돌 메모</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="conflict-title">변경 내역</h2><button class="plain">닫기</button></form>
     <div id="conflict-list"></div>
+    <p id="conflict-feedback" class="dialog-hint" role="status"></p>
   </dialog>
   <dialog id="note-options" aria-labelledby="note-options-title">
     <form method="dialog" class="dialog-head"><h2 id="note-options-title">메모 옵션</h2><button class="plain">닫기</button></form>
     <div class="swatches" role="group" aria-label="메모 색상"></div>
     <button id="pin-note" class="option" type="button"></button>
-    <button id="set-main-note" class="option" type="button">이 메모를 공유 대상으로 지정</button>
+    <p id="main-note-info" class="dialog-hint" hidden>메인 메모 · 공유한 내용을 여기에 저장해요. 다른 메모의 옵션에서 변경할 수 있어요.</p>
+    <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg>맨 위에 적기</button>
+    <button id="set-main-note" class="option" type="button">메인 메모로 지정</button>
     <button id="move-up" class="option" type="button">목록에서 위로</button>
     <button id="move-down" class="option" type="button">목록에서 아래로</button>
     <button id="move-to-trash" class="option danger" type="button"><svg><use href="#trash-icon"/></svg>휴지통으로 이동</button>
