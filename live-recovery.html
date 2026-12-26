@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
-<title>Alt+Q Notes · Google Drive 복구</title>
+<title data-ko="Alt+Q Notes · Google Drive 복구">Alt+Q Notes · Google Drive recovery</title>
 <style>
   :root { color-scheme:light dark; font:16px/1.6 system-ui,sans-serif; color:light-dark(#3a3319,#f0e6bd); background:light-dark(#fffdf4,#2b2718) }
   main { max-width:26rem; margin:8vh auto; padding:1rem; word-break:keep-all; overflow-wrap:anywhere }
@@ -13,15 +13,28 @@
   button { width:100%; padding:.7rem; border:1px solid #b8a86e; border-radius:8px; background:light-dark(#23230f,#ffedaa); color:light-dark(#fff6c8,#3a3319); font:inherit; cursor:pointer }
   button:disabled { opacity:.55; cursor:wait }
   small,#status { font-size:.875rem; color:light-dark(#635936,#cfc28f) }
+  body.embedded { margin:0 }
+  .embedded main { margin:auto; padding:.25rem; font-size:.92rem; overflow-wrap:anywhere; letter-spacing:-.025em }
+  .embedded h1 { font-size:1.25rem; margin:0 }
+  .embedded p { margin:.55rem 0 }
+  .embedded button { padding:.65rem .4rem; font-size:.94rem }
+  .embedded #authorize { background:light-dark(#166653,#a7dfcd); color:light-dark(white,#153f35); border:0 }
+  #identity { padding:.7rem; background:light-dark(#f3efda,#393421); border-radius:10px; margin:.9rem 0 }
+  #identity b { display:block; margin-bottom:.4rem; overflow-wrap:anywhere }
+  #identity code { float:right; font-weight:bold; letter-spacing:.04em }
+  #deny { margin-top:.25rem; background:transparent; color:inherit; border:none }
+  #status:empty { display:none }
 </style>
-  <script type="module" crossorigin src="./assets/live-recovery-D2ygjkNs.js"></script>
+  <script type="module" crossorigin src="./assets/live-recovery-VIqPYQT0.js"></script>
 </head>
 <body>
 <main>
   <small>Alt+Q Notes · Live Sync</small>
-  <h1>Google Drive 복구</h1>
-  <p id="purpose">Alt+Q Notes에서 연결을 확인하는 중입니다.</p>
-  <button id="authorize" type="button" disabled>Google Drive 연결</button>
+  <h1 data-ko="Google Drive 복구">Google Drive recovery</h1>
+  <p id="purpose" data-ko="Alt+Q Notes에서 연결을 확인하는 중입니다.">Checking the connection with Alt+Q Notes…</p>
+  <div id="identity" hidden><b></b><code></code><span data-ko="이 브라우저의 기기 코드">Device code for this browser</span></div>
+  <button id="authorize" type="button" disabled data-ko="Google Drive 연결">Connect Google Drive</button>
+  <button id="deny" type="button" hidden data-ko="거절">Deny</button>
   <p id="status" role="status"></p>
 </main>
 </body>

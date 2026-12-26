@@ -1,17 +1,17 @@
 <!doctype html>
-<html data-altq-pwa lang="ko">
+<html data-altq-pwa lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e7dfc8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#211e14" media="(prefers-color-scheme: dark)">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app https://sync.altqnotes.app wss://sync.altqnotes.app; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; connect-src 'self' data: https://www.googleapis.com https://auth.altqnotes.app https://sync.altqnotes.app wss://sync.altqnotes.app; worker-src 'self' blob:; frame-src https://altqnotes.app; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Alt+Q Notes</title>
   <style id="note-palette-sheet"></style>
-  <script type="module" crossorigin src="./assets/index-Decp9Dmy.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DgyG0dqD.css">
+  <script type="module" crossorigin src="./assets/index-DAOpVt8l.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B_gqeoh-.css">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="altq-build" content="web-0.5.2-7941cc6"></head>
+<meta name="altq-build" content="web-0.5.2-441ee77"></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="note-icon" viewBox="0 0 24 24"><path d="M13 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7zm0 0v-5a2 2 0 0 1 2-2h5M8 9h8"/></symbol>
@@ -36,59 +36,59 @@
       <header class="bar">
         <h1 id="board-heading" class="brand" tabindex="-1"><svg><use href="#note-icon"/></svg>Alt+Q Notes</h1>
         <div class="toolbar-actions">
-          <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="동기화" title="동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
+          <button id="sync-button" class="icon-button sync-indicator" type="button" aria-label="Sync" data-ko-aria-label="동기화" title="Sync" data-ko-title="동기화" aria-haspopup="dialog" aria-controls="sync-options" data-mode="local">
             <svg class="sync-local-icon" aria-hidden="true"><use href="#local-icon"/></svg><span class="sync-indicator-mark" aria-hidden="true"></span>
           </button>
-          <button id="search-toggle" class="icon-button" type="button" aria-label="메모 검색 열기" aria-expanded="false" aria-controls="search-section"><svg><use href="#search-icon"/></svg></button>
-          <button id="open-menu" class="icon-button" type="button" aria-label="설정" title="설정"><svg><use href="#settings-icon"/></svg></button>
+          <button id="search-toggle" class="icon-button" type="button" aria-label="Open note search" data-ko-aria-label="메모 검색 열기" aria-expanded="false" aria-controls="search-section"><svg><use href="#search-icon"/></svg></button>
+          <button id="open-menu" class="icon-button" type="button" aria-label="Settings" data-ko-aria-label="설정" title="Settings" data-ko-title="설정"><svg><use href="#settings-icon"/></svg></button>
         </div>
       </header>
       <div class="board-content">
-        <button id="open-share" class="plain" type="button" hidden>공유받은 내용</button>
-        <section class="search" id="search-section" aria-label="저장된 메모 검색" hidden>
-          <label for="search">메모 검색</label>
+        <button id="open-share" class="plain" type="button" hidden data-ko="공유받은 내용">Shared content</button>
+        <section class="search" id="search-section" aria-label="Search saved notes" data-ko-aria-label="저장된 메모 검색" hidden>
+          <label for="search" data-ko="메모 검색">Search notes</label>
           <div class="search-controls">
-            <input id="search" type="search" placeholder="본문, 링크 제목 또는 주소" autocomplete="off" maxlength="500">
-            <button id="search-clear" class="plain" type="button">지우기</button>
+            <input id="search" type="search" placeholder="Text, link title or URL" data-ko-placeholder="본문, 링크 제목 또는 주소" autocomplete="off" maxlength="500">
+            <button id="search-clear" class="plain" type="button" data-ko="지우기">Clear</button>
           </div>
         </section>
-        <p id="draft-notice" class="empty" hidden><button id="recover-draft" class="plain" type="button">저장되지 않은 편집 이어쓰기</button></p>
+        <p id="draft-notice" class="empty" hidden><button id="recover-draft" class="plain" type="button" data-ko="저장되지 않은 편집 이어쓰기">Resume unsaved edit</button></p>
         <div class="color-filter" id="color-filter" hidden>
-          <button id="filter-colors" class="icon-button" type="button" aria-label="메모 색상 필터" aria-controls="color-options" aria-expanded="false"><svg><use href="#palette-icon"/></svg></button>
-          <div id="color-options" class="color-options" role="group" aria-label="색상으로 메모 필터링"></div>
+          <button id="filter-colors" class="icon-button" type="button" aria-label="Note color filter" data-ko-aria-label="메모 색상 필터" aria-controls="color-options" aria-expanded="false"><svg><use href="#palette-icon"/></svg></button>
+          <div id="color-options" class="color-options" role="group" aria-label="Filter notes by color" data-ko-aria-label="색상으로 메모 필터링"></div>
         </div>
         <div class="notes" id="notes"></div>
         <p id="empty" class="empty"></p>
-        <button id="board-trash" class="plain board-trash" type="button">휴지통 (0)</button>
+        <button id="board-trash" class="plain board-trash" type="button" data-ko="휴지통 (0)">Trash (0)</button>
       </div>
-      <footer class="board-footer"><button id="new-note" class="primary" type="button"><svg><use href="#plus-icon"/></svg>새 메모</button></footer>
+      <footer class="board-footer"><button id="new-note" class="primary" type="button"><svg><use href="#plus-icon"/></svg><span data-ko="새 메모">New note</span></button></footer>
     </section>
-    <section id="editor" hidden aria-label="메모 편집">
+    <section id="editor" hidden aria-label="Edit note" data-ko-aria-label="메모 편집">
       <div class="editor-surface" id="editor-surface">
         <header class="bar">
           <span id="save-state" class="save-state" role="status"></span>
           <div class="toolbar-actions">
-            <button class="icon-button menu-trigger" id="editor-menu" type="button" aria-label="이 메모의 옵션"><svg><use href="#menu-icon"/></svg></button>
-            <button class="icon-button" id="close-editor" type="button" aria-label="메모 목록" title="메모 닫기"><svg><use href="#close-icon"/></svg></button>
+            <button class="icon-button menu-trigger" id="editor-menu" type="button" aria-label="Options for this note" data-ko-aria-label="이 메모의 옵션"><svg><use href="#menu-icon"/></svg></button>
+            <button class="icon-button" id="close-editor" type="button" aria-label="Notes" data-ko-aria-label="메모 목록" title="Close note" data-ko-title="메모 닫기"><svg><use href="#close-icon"/></svg></button>
           </div>
         </header>
         <div class="editor-paper" id="editor-paper">
           <button id="review-note-conflicts" class="plain" type="button" aria-haspopup="dialog" hidden></button>
-          <button id="restore-body" class="plain" type="button" hidden>저장된 본문 되돌리기</button>
-          <p class="empty" id="save-error" hidden><button id="save-copy" class="plain" type="button">복사본으로 저장</button></p>
+          <button id="restore-body" class="plain" type="button" hidden data-ko="저장된 본문 되돌리기">Restore saved text</button>
+          <p class="empty" id="save-error" hidden><button id="save-copy" class="plain" type="button" data-ko="복사본으로 저장">Save a copy</button></p>
           <div id="body"></div>
-          <div class="edit-toolbar" id="toolbar" role="group" aria-label="본문 서식">
-            <button type="button" data-format="bold" aria-label="굵게">B</button>
-            <button type="button" data-format="italic" aria-label="기울임">I</button>
-            <button type="button" data-format="underline" aria-label="밑줄">U</button>
-            <button type="button" data-format="strike" aria-label="취소선">ab</button>
-            <button type="button" data-format="bulletList" aria-label="글머리 기호"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
-            <button type="button" data-format="orderedList" aria-label="번호 목록">1.</button>
+          <div class="edit-toolbar" id="toolbar" role="group" aria-label="Text formatting" data-ko-aria-label="본문 서식">
+            <button type="button" data-format="bold" aria-label="Bold" data-ko-aria-label="굵게">B</button>
+            <button type="button" data-format="italic" aria-label="Italic" data-ko-aria-label="기울임">I</button>
+            <button type="button" data-format="underline" aria-label="Underline" data-ko-aria-label="밑줄">U</button>
+            <button type="button" data-format="strike" aria-label="Strikethrough" data-ko-aria-label="취소선">ab</button>
+            <button type="button" data-format="bulletList" aria-label="Bulleted list" data-ko-aria-label="글머리 기호"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg></button>
+            <button type="button" data-format="orderedList" aria-label="Numbered list" data-ko-aria-label="번호 목록">1.</button>
           </div>
           <footer id="attachment-tools" class="attachment-tools">
-            <button id="pick-images" class="icon-button" aria-label="사진 첨부" type="button"><svg><use href="#photo-icon"/></svg><span>사진</span></button>
+            <button id="pick-images" class="icon-button" aria-label="Attach photo" data-ko-aria-label="사진 첨부" type="button"><svg><use href="#photo-icon"/></svg><span data-ko="사진">Photo</span></button>
             <input id="image-files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
-            <button id="open-link" class="icon-button" aria-label="링크 첨부" type="button"><svg><use href="#link-icon"/></svg><span>링크</span></button>
+            <button id="open-link" class="icon-button" aria-label="Attach link" data-ko-aria-label="링크 첨부" type="button"><svg><use href="#link-icon"/></svg><span data-ko="링크">Link</span></button>
           </footer>
           <div id="attachments" class="attachments" hidden></div>
           <p id="attachment-state" role="status" hidden></p>
@@ -97,91 +97,91 @@
       </div>
     </section>
     <section id="trash" hidden aria-labelledby="trash-heading">
-      <header class="bar"><button class="icon-button" id="close-trash" type="button" aria-label="메모 목록"><svg><use href="#back-icon"/></svg></button></header>
+      <header class="bar"><button class="icon-button" id="close-trash" type="button" aria-label="Notes" data-ko-aria-label="메모 목록"><svg><use href="#back-icon"/></svg></button></header>
       <div class="board-content">
-        <h1 id="trash-heading" tabindex="-1">휴지통</h1>
-        <p id="trash-empty" class="empty">휴지통이 비어 있어요.</p>
+        <h1 id="trash-heading" tabindex="-1" data-ko="휴지통">Trash</h1>
+        <p id="trash-empty" class="empty" data-ko="휴지통이 비어 있어요.">Trash is empty.</p>
         <div class="trash-list" id="trash-list"></div>
       </div>
     </section>
     <div class="notice" id="notice" role="status" hidden></div>
   </main>
   <dialog id="board-options" aria-labelledby="board-options-title">
-    <form method="dialog" class="dialog-head"><h2 id="board-options-title">설정</h2><button class="plain">닫기</button></form>
-    <label class="note-text-size-setting" for="note-text-size">메모 글자 크기
+    <form method="dialog" class="dialog-head"><h2 id="board-options-title" data-ko="설정">Settings</h2><button class="plain" data-ko="닫기">Close</button></form>
+    <label class="note-text-size-setting" for="note-text-size"><span data-ko="메모 글자 크기">Note text size</span>
       <select id="note-text-size">
         <option value="85">85%</option><option value="100" selected>100%</option><option value="115">115%</option>
         <option value="130">130%</option><option value="150">150%</option>
       </select>
     </label>
-    <button id="open-note-palette" class="option" type="button">메모 색상</button>
-    <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg>휴지통</button>
-  <p class="dialog-hint">웹 버전 web-0.5.2-7941cc6</p></dialog>
+    <button id="open-note-palette" class="option" type="button" data-ko="메모 색상">Note color</button>
+    <button id="open-trash" class="option" type="button"><svg><use href="#trash-icon"/></svg><span data-ko="휴지통">Trash</span></button>
+  <p class="dialog-hint"><span data-ko="웹 버전">Web version</span> web-0.5.2-441ee77</p></dialog>
   <dialog id="note-palette-dialog" aria-labelledby="note-palette-label">
-    <form method="dialog" class="dialog-head"><h2 id="note-palette-label">메모 색상</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="note-palette-label" data-ko="메모 색상">Note color</h2><button class="plain" data-ko="닫기">Close</button></form>
     <div id="note-palette-fields"></div>
   </dialog>
   <dialog id="sync-options" aria-labelledby="sync-title">
-    <form method="dialog" class="dialog-head"><h2 id="sync-title">동기화</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="sync-title" data-ko="동기화">Sync</h2><button class="plain" data-ko="닫기">Close</button></form>
     <p class="dialog-hint" id="sync-state" role="status"></p>
-    <button id="sync-connect" class="option" type="button">Google 계정 확인</button>
-    <button id="sync-confirm" class="option" type="button" hidden>이 계정과 양방향 동기화 켜기</button>
-    <button id="sync-pause" class="option" type="button" hidden>동기화 일시중지</button>
-    <button id="open-conflicts" class="option" type="button" hidden>변경 내역</button>
+    <button id="sync-connect" class="option" type="button" data-ko="Google 계정 확인">Verify Google account</button>
+    <button id="sync-confirm" class="option" type="button" hidden data-ko="이 계정과 양방향 동기화 켜기">Enable two-way sync with this account</button>
+    <button id="sync-pause" class="option" type="button" hidden data-ko="동기화 일시중지">Sync paused</button>
+    <button id="open-conflicts" class="option" type="button" hidden data-ko="변경 내역">Edit history</button>
     <details id="sync-manual" hidden>
-      <summary>고급 설정</summary>
+      <summary data-ko="고급 설정">Advanced settings</summary>
       <div class="sync-actions">
-        <button id="sync-now" class="option" type="button" hidden>지금 동기화</button>
-        <button id="sync-disconnect" class="option" type="button" hidden>이 기기의 Google 연결 해제</button>
+        <button id="sync-now" class="option" type="button" hidden data-ko="지금 동기화">Sync now</button>
+        <button id="sync-disconnect" class="option" type="button" hidden data-ko="이 기기의 Google 연결 해제">Disconnect Google on this device</button>
       </div>
     </details>
     <details id="sync-diagnostics" class="dialog-hint" hidden>
-      <summary id="sync-log-title">최근 동기화 오류</summary>
+      <summary id="sync-log-title" data-ko="최근 동기화 오류">Recent sync errors</summary>
       <ol id="sync-failures"></ol>
     </details>
   </dialog>
   <dialog id="conflict-options" aria-labelledby="conflict-title">
-    <form method="dialog" class="dialog-head"><h2 id="conflict-title">변경 내역</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="conflict-title" data-ko="변경 내역">Edit history</h2><button class="plain" data-ko="닫기">Close</button></form>
     <div id="conflict-list"></div>
     <p id="conflict-feedback" class="dialog-hint" role="status"></p>
   </dialog>
   <dialog id="note-options" aria-labelledby="note-options-title">
-    <form method="dialog" class="dialog-head"><h2 id="note-options-title">메모 옵션</h2><button class="plain">닫기</button></form>
-    <div class="swatches" role="group" aria-label="메모 색상"></div>
+    <form method="dialog" class="dialog-head"><h2 id="note-options-title" data-ko="메모 옵션">Note options</h2><button class="plain" data-ko="닫기">Close</button></form>
+    <div class="swatches" role="group" aria-label="Note color" data-ko-aria-label="메모 색상"></div>
     <button id="pin-note" class="option" type="button"></button>
-    <p id="main-note-info" class="dialog-hint" hidden>메인 메모 · 공유한 내용을 여기에 저장해요. 다른 메모의 옵션에서 변경할 수 있어요.</p>
-    <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg>맨 위에 적기</button>
-    <button id="set-main-note" class="option" type="button">메인 메모로 지정</button>
-    <button id="move-up" class="option" type="button">목록에서 위로</button>
-    <button id="move-down" class="option" type="button">목록에서 아래로</button>
-    <button id="move-to-trash" class="option danger" type="button"><svg><use href="#trash-icon"/></svg>휴지통으로 이동</button>
+    <p id="main-note-info" class="dialog-hint" hidden data-ko="메인 메모 · 공유한 내용을 여기에 저장해요. 다른 메모의 옵션에서 변경할 수 있어요.">Main note · Shared content goes here. To change it, open another note’s options.</p>
+    <button id="prepend" class="option" type="button"><svg><use href="#pen-icon"/></svg><span data-ko="맨 위에 적기">Write at the top</span></button>
+    <button id="set-main-note" class="option" type="button" data-ko="메인 메모로 지정">Set as main note</button>
+    <button id="move-up" class="option" type="button" data-ko="목록에서 위로">Move up</button>
+    <button id="move-down" class="option" type="button" data-ko="목록에서 아래로">Move down</button>
+    <button id="move-to-trash" class="option danger" type="button"><svg><use href="#trash-icon"/></svg><span data-ko="휴지통으로 이동">Move to trash</span></button>
   </dialog>
   <dialog id="link-options" aria-labelledby="link-title">
-    <form method="dialog" class="dialog-head"><h2 id="link-title">링크 첨부</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="link-title" data-ko="링크 첨부">Attach link</h2><button class="plain" data-ko="닫기">Close</button></form>
     <form id="link-form">
-      <label for="link-url">주소</label>
+      <label for="link-url" data-ko="주소">URL</label>
       <input id="link-url" type="url" placeholder="https://" maxlength="4096" required>
-      <label for="link-name">제목</label>
+      <label for="link-name" data-ko="제목">Title</label>
       <input id="link-name" maxlength="300">
       <p id="link-status" role="status"></p>
-      <button id="save-link" class="primary" type="submit">첨부</button>
+      <button id="save-link" class="primary" type="submit" data-ko="첨부">Attach</button>
     </form>
   </dialog>
   <dialog id="image-view" aria-labelledby="image-title">
-    <form method="dialog" class="dialog-head"><h2 id="image-title">첨부 이미지</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="image-title" data-ko="첨부 이미지">Attached image</h2><button class="plain" data-ko="닫기">Close</button></form>
     <div id="image-frame"></div>
     <div class="gallery-controls">
-      <button id="previous-image" class="plain" type="button">이전</button>
+      <button id="previous-image" class="plain" type="button" data-ko="이전">Previous</button>
       <span id="image-position" role="status"></span>
-      <button id="next-image" class="plain" type="button">다음</button>
+      <button id="next-image" class="plain" type="button" data-ko="다음">Next</button>
     </div>
   </dialog>
   <dialog id="share-options" aria-labelledby="share-title">
-    <form method="dialog" class="dialog-head"><h2 id="share-title">공유받은 내용</h2><button class="plain">닫기</button></form>
+    <form method="dialog" class="dialog-head"><h2 id="share-title" data-ko="공유받은 내용">Shared content</h2><button class="plain" data-ko="닫기">Close</button></form>
     <p id="share-preview" class="dialog-hint"></p>
-    <button id="share-new" class="option" type="button">새 메모로 저장</button>
-    <button id="share-main" class="option" type="button">메인 메모에 추가</button>
-    <button id="discard-share" class="option" type="button">가져오지 않기</button>
+    <button id="share-new" class="option" type="button" data-ko="새 메모로 저장">Save as new note</button>
+    <button id="share-main" class="option" type="button" data-ko="메인 메모에 추가">Add to main note</button>
+    <button id="discard-share" class="option" type="button" data-ko="가져오지 않기">Discard</button>
   </dialog>
 </body>
 </html>
